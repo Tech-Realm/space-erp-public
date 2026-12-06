@@ -29,7 +29,7 @@ routes:
     cost: local
     run: "bash code/boot_check.sh"
     needs: {tools: [docker], env: []}
-    note: "self-hosted on the homelab/VPS; open-source base, no licence fee; needs a .env next to the compose with the pack's needs.env names filled from the vault"
+    note: "self-hosted on our own hardware or global compute; open-source base, no licence fee; needs a .env next to the compose with the pack's needs.env names filled from the vault"
 paid_required: false
 own_route: self-host-docker
 authored_by: agent:content
