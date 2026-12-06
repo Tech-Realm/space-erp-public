@@ -1,0 +1,35 @@
+# Dolibarr ERP/CRM (GPL-3.0). Our glue: pinned tags, localhost port, env names only.
+services:
+  dolibarr:
+    image: dolibarr/dolibarr:24.0.4
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8082:80"
+    environment:
+      DOLI_DB_HOST: mariadb
+      DOLI_DB_NAME: dolibarr
+      DOLI_DB_USER: dolibarr
+      DOLI_DB_PASSWORD: ${DOLI_DB_PASSWORD}
+      DOLI_ADMIN_LOGIN: admin
+      DOLI_ADMIN_PASSWORD: ${DOLI_ADMIN_PASSWORD}
+      DOLI_URL_ROOT: ${DOLI_URL_ROOT}
+    volumes:
+      - documents:/var/www/documents
+    depends_on: [mariadb]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost/"]
+      interval: 15s
+      retries: 20
+  mariadb:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: dolibarr
+      MARIADB_USER: dolibarr
+      MARIADB_PASSWORD: ${DOLI_DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DOLI_DB_ROOT_PASSWORD}
+    volumes:
+      - mariadb:/var/lib/mysql
+volumes:
+  documents:
+  mariadb:

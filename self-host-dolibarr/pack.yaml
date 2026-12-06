@@ -1,0 +1,35 @@
+name: self-host-dolibarr
+version: 1.0.0
+category: enterprise
+summary: "Self-host Dolibarr ERP/CRM with MariaDB behind localhost (GPL-3.0)"
+needs: {env: [DOLI_DB_PASSWORD, DOLI_DB_ROOT_PASSWORD, DOLI_ADMIN_PASSWORD, DOLI_URL_ROOT], tools: [python3, docker]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own glue/config/code (TechRealm), MIT; upstream projects are referenced by URL under their own licences; fixtures are synthetic"
+status: untested
+public_candidate: true
+level: L0
+verification: L0
+level_note: "config/glue checks pass locally (not recorded as outcome verification); the upstream boot (code/boot_check.sh or install.sh) has not been run here (docker daemon not running on the author Mac)"
+outcome_id: self-host-erp
+outcome: "A working Dolibarr where we can create a product and a third party, list them and export."
+inputs: "see spec/SPEC.md Steps; synthetic examples in outcome/fixtures"
+tools: "python3, docker"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+verification_checks: "compose-glue-lints; linter-rejects-bad-compose; boot-script-parses (+ rubric: manual boot evidence)"
+evidence: "none yet"
+reliability: "0/0"
+cost: "not measured"
+compatibility: "macOS 15 (author machine), Python 3.9+ stdlib; Docker Engine 24+ with compose v2 for the boot"
+upstream:
+  - {repo: "https://github.com/Dolibarr/dolibarr", license: "GPL-3.0", version: "24.0.4", license_flag: "copyleft"}
+routes:
+  - id: self-host-docker
+    cost: local
+    run: "bash code/boot_check.sh"
+    needs: {tools: [docker], env: []}
+    note: "self-hosted on the homelab/VPS; open-source base, no licence fee; needs a .env next to the compose with the pack's needs.env names filled from the vault"
+paid_required: false
+own_route: self-host-docker
+authored_by: agent:content

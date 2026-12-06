@@ -1,0 +1,36 @@
+name: self-host-erpnext
+version: 1.0.0
+category: enterprise
+summary: "Self-host ERPNext v15 with the official frappe_docker stack, pinned and bound to localhost (GPL-3.0)"
+needs: {env: [], tools: [bash, docker, git]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own glue/config/code (TechRealm), MIT; upstream projects are referenced by URL under their own licences; fixtures are synthetic"
+status: untested
+public_candidate: true
+level: L0
+verification: L0
+level_note: "config/glue checks pass locally (not recorded as outcome verification); the upstream boot (code/boot_check.sh or install.sh) has not been run here (docker daemon not running on the author Mac)"
+outcome_id: self-host-erp
+outcome: "A working ERPNext where we can create an Item, see it in the list and export it."
+inputs: "see spec/SPEC.md Steps; synthetic examples in outcome/fixtures"
+tools: "bash, docker, git"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+verification_checks: "install-script-parses; versions-pinned (+ rubric: manual boot evidence)"
+evidence: "none yet"
+reliability: "0/0"
+cost: "not measured"
+compatibility: "macOS 15 (author machine), Python 3.9+ stdlib; Docker Engine 24+ with compose v2 for the boot"
+upstream:
+  - {repo: "https://github.com/frappe/erpnext", license: "GPL-3.0", version: "v15.128.0", license_flag: "copyleft"}
+  - {repo: "https://github.com/frappe/frappe_docker", license: "MIT", version: "main (pin a commit before use)"}
+routes:
+  - id: frappe-docker
+    cost: local
+    run: "bash code/install.sh"
+    needs: {tools: [docker, git], env: []}
+    note: "self-hosted; open-source"
+paid_required: false
+own_route: frappe-docker
+authored_by: agent:content

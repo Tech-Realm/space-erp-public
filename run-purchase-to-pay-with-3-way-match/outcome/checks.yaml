@@ -1,0 +1,5 @@
+# Run with the pack folder as the working directory (lp pack check does this).
+checks:
+  - name: three-way-match
+    run: "mkdir -p outcome/out && python3 code/erp.py --db outcome/out/p.db selftest"
+    expect_regex: "billed 10 > received 8"

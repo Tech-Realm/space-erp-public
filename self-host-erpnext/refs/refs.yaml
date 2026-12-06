@@ -1,0 +1,4 @@
+refs:
+  - {url: "https://github.com/frappe/frappe_docker/blob/main/docs/getting-started.md", rights: "public docs, referenced"}
+  - {url: "https://github.com/frappe/erpnext", rights: "upstream GPL-3.0, referenced not copied"}
+  - {url: "https://github.com/frappe/frappe_docker", rights: "upstream MIT, referenced not copied"}

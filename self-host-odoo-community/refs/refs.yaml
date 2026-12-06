@@ -1,0 +1,4 @@
+refs:
+  - {url: "https://hub.docker.com/_/odoo", rights: "public docs, referenced"}
+  - {url: "https://www.odoo.com/documentation/19.0/administration/on_premise.html", rights: "public docs, referenced"}
+  - {url: "https://github.com/odoo/odoo", rights: "upstream NOASSERTION, referenced not copied"}

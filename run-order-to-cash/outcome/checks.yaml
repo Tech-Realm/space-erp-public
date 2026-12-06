@@ -1,0 +1,5 @@
+# Run with the pack folder as the working directory (lp pack check does this).
+checks:
+  - name: order-to-cash-flow
+    run: "mkdir -p outcome/out && python3 code/erp.py --db outcome/out/o.db selftest"
+    expect_regex: "\"invoice_total\": 19400"

@@ -1,0 +1,31 @@
+name: run-purchase-to-pay-with-3-way-match
+version: 1.0.0
+category: enterprise
+summary: "Run purchase-to-pay: raise a PO, receive goods, and hold supplier bills that don't match PO price or received quantity"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own glue/config/code (TechRealm), MIT; upstream projects are referenced by URL under their own licences; fixtures are synthetic"
+status: tested
+public_candidate: true
+level: L2
+verification: L2
+outcome_id: purchase-to-pay
+outcome: "We only pay for what we ordered and received, at the agreed price."
+inputs: "see spec/SPEC.md Steps; synthetic examples in outcome/fixtures"
+tools: "python3"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+verification_checks: "three-way-match"
+evidence: "outcome/results.json (run r_c0902391a5, route stdlib-sqlite, 2026-12-04; 1 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.09s local compute per run, API $0 (free route stdlib-sqlite)"
+compatibility: "macOS 15 (author machine), Python 3.9+ stdlib; Linux expected to work, untested"
+routes:
+  - id: stdlib-sqlite
+    cost: local
+    run: "python3 code/erp.py --db erp.db bill 1 SKU:QTY:PRICE"
+    needs: {tools: [python3], env: []}
+paid_required: false
+own_route: stdlib-sqlite
+authored_by: agent:content

@@ -1,0 +1,30 @@
+# Odoo Community (LGPL-3.0). Our glue: pinned tags, localhost port, env names only.
+services:
+  odoo:
+    image: odoo:19.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${ODOO_PG_PASSWORD}
+    volumes:
+      - odoo-data:/var/lib/odoo
+    depends_on: [db]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8069/web/health"]
+      interval: 15s
+      retries: 20
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${ODOO_PG_PASSWORD}
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+volumes:
+  odoo-data:
+  db-data:

@@ -1,0 +1,9 @@
+id: erp-public
+title: "ERP (inventory, purchasing, sales orders, invoicing) (public packs)"
+category: enterprise
+category_title: "Enterprise & templates"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the erp space: 6 complete public packs."
+license: MIT
+env: [DOLI_ADMIN_PASSWORD, DOLI_DB_PASSWORD, DOLI_DB_ROOT_PASSWORD, DOLI_URL_ROOT, ODOO_PG_PASSWORD]

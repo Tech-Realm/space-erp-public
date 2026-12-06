@@ -1,0 +1,8 @@
+# Run with the pack folder as the working directory (lp pack check does this).
+checks:
+  - name: erp-selftest
+    run: "mkdir -p outcome/out && python3 code/erp.py --db outcome/out/erp.db selftest"
+    expect_regex: "RESULT OK"
+  - name: create-item-receive-list-export
+    run: "rm -f outcome/out/i.db && cd outcome/out && python3 ../../code/erp.py --db i.db item CUP 'Cup' --reorder 2 && python3 ../../code/erp.py --db i.db po Acme CUP:5:100 && python3 ../../code/erp.py --db i.db receive 1 CUP:5 && python3 ../../code/erp.py --db i.db stock && python3 ../../code/erp.py --db i.db export-csv moves | tail -1"
+    expect_stdout: "{\"CUP\": 5}"
